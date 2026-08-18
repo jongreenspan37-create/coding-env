@@ -5,6 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Coding and Database Examples</title>
     <style>
+
+        section{
+            border:solid;
+            border-radius:8px;
+            border-color: blue;
+            max-width:800px;
+            margin:4rem auto;
+        }
         body{
             margin:0;
             padding:0;
@@ -16,38 +24,68 @@
         h2{
             text-align: center;
             font-size:large;
-           
+
         }
 
-        h2{
+        h3{
             text-align: center;
             font-size:medium;
             color:blue
-            
-            
+
+
         }
 
         .actions-div{
             display:flex;
             align-items: center;
+            gap: 1rem;
             justify-content: center;
-            max-width:800px;
-            margin: 2rem auto
+            margin: 2rem auto;
         }
         .btn{
             border:solid;
-            background-color: blue;
-            
-            color: aliceblue;
+            border-color: blue;
+
+            color:blue;
             padding:.4rem;
             border-radius: 999px;
 
+        }
+
+        .form-div{
+            display:flex;
+            flex-direction: column;
+            max-width:200px;
+            margin: 2rem auto;
+        }
+
+        .form-div label{
+            margin-top:.5rem;
+        }
+
+        .form-div input{
+            padding:.3rem;
+        }
+
+        .form-div .btn{
+            margin-top:1rem;
+        }
+        .data-table{
+            border-collapse: collapse;
+            margin: 2rem auto;
+        }
+
+        .data-table th,
+        .data-table td{
+            border: 1px solid blue;
+            padding: .4rem .8rem;
+            text-align: left;
         }
     </style>
 </head>
 <body>
     <main>
-        <section id="python">
+        <section id="python" class="section-style">
             <h2>This is the Python Code Section</h2>
             <h3 id="output"></h3>
             <div class="actions-div">
@@ -56,28 +94,79 @@
                 >
                 Create Database
                 </button>
-                
+
+                <button class="btn"
+                        id="create-tables-python"
+                >
+                Create Tables
+                </button>
+
+                <button class="btn"
+                        id="delete-db-python"
+                >
+                Delete Database
+                </button>
+
             </div>
+
+            <div class="actions-div">
+                <form id="create-role-python-form" class="form-div">
+                    <h3>Create Role</h3>
+                    <label for="role-id-python">Role ID</label>
+                    <input type="number" id="role-id-python" name="id" required placeholder="this must be a number...">
+
+                    <label for="role-name-python">Role Name</label>
+                    <input type="text" id="role-name-python" name="name" required>
+
+                    <button class="btn" type="submit" id="submit-role-python">Create Role</button>
+                </form>
+
             
+                <table class="data-table" id="roles-table-python">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                        </tr>
+                    </thead>
+                    <tbody id="roles-table-body-python">
+                    </tbody>
+                </table>
+            </div>            
+            
+            
+
+            <form id="create-user-python-form" class="form-div">
+                <h3>Create User</h3>
+                <label for="user-lastname-python">Last Name</label>
+                <input type="text" id="user-lastname-python" name="LastName" required>
+
+                <label for="user-firstname-python">First Name</label>
+                <input type="text" id="user-firstname-python" name="FirstName" required>
+
+                <label for="user-email-python">Email</label>
+                <input type="email" id="user-email-python" name="email" required>
+
+                <label for="user-roleid-python">Role</label>
+                <select id="user-roleid-python" name="role_id" required>
+                    <option value="" disabled selected>Select a role</option>
+                </select>
+
+                <button class="btn" type="submit" id="submit-user-python">Create User</button>
+            </form>
+
 
         </section>
         <section id="php">
 
         </section>
-        <section id="c#">
+        <section id="csharp">
 
         </section>
     </main>
-    
-</body>
-<script>
-    document.getElementById('create-db-python').addEventListener('click', createDatabasePython);
 
-    async function createDatabasePython(){
-        const res = await fetch('/structure-api.php?action=create_database&lang=python');
-        console.log(res);
-        const output = await res.text();
-        document.getElementById('output').textContent = output;
-    }
+</body>
+<script src="script.js">
+
 </script>
 </html>

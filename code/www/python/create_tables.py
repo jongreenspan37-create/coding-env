@@ -21,7 +21,7 @@ try:
     cur.execute(sql_roles)
     cur.execute(sql_users)
     conn.commit()
-    print("Success")                
+    print("User and Role tables have been created")                
 
 except Exception as e:
     print ("connection failed:", e)

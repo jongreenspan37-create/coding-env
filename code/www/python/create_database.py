@@ -1,4 +1,6 @@
 from connection import get_connection
+import psycopg2
+
 
 conn = None
 cur = None
@@ -8,7 +10,7 @@ try:
     conn.autocommit = True
     cur = conn.cursor()
     cur.execute("CREATE DATABASE python;")
-    print("Success")
+    print("A database called python has been created")
 except psycopg2.errors.DuplicateDatabase:
     print("Database already exists")
 except Exception as e:
