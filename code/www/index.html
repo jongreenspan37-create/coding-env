@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding and Database Examples</title>
+    <style>
+        body{
+            margin:0;
+            padding:0;
+            box-sizing: border-box;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+
+        }
+
+        h2{
+            text-align: center;
+            font-size:large;
+           
+        }
+
+        h2{
+            text-align: center;
+            font-size:medium;
+            color:blue
+            
+            
+        }
+
+        .actions-div{
+            display:flex;
+            align-items: center;
+            justify-content: center;
+            max-width:800px;
+            margin: 2rem auto
+        }
+        .btn{
+            border:solid;
+            background-color: blue;
+            
+            color: aliceblue;
+            padding:.4rem;
+            border-radius: 999px;
+
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <section id="python">
+            <h2>This is the Python Code Section</h2>
+            <h3 id="output"></h3>
+            <div class="actions-div">
+                <button class="btn"
+                        id="create-db-python"
+                >
+                Create Database
+                </button>
+                
+            </div>
+            
+
+        </section>
+        <section id="php">
+
+        </section>
+        <section id="c#">
+
+        </section>
+    </main>
+    
+</body>
+<script>
+    document.getElementById('create-db-python').addEventListener('click', createDatabasePython);
+
+    async function createDatabasePython(){
+        const res = await fetch('/structure-api.php?action=create_database&lang=python');
+        console.log(res);
+        const output = await res.text();
+        document.getElementById('output').textContent = output;
+    }
+</script>
+</html>
